@@ -1,0 +1,29 @@
+﻿@model MetricSystem.Models.TemperatureModel
+@{
+    ViewData["Title"] = "Temperature Converter";
+}
+
+<h2>Temperature Converter</h2>
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<form asp-controller="Home" asp-action="Index" method="post">
+    <fieldset>
+        <legend>Enter a temperature</legend>
+        
+        <div class="form-group">
+            <label asp-for="FahrenheitValue"></label>
+            <input asp-for="FahrenheitValue" type="number" step="any" value="@Model.FahrenheitValue" />
+        </div>
+        
+        <div class="form-group">
+            <label asp-for="CelsiusValue"></label>
+            <input asp-for="CelsiusValue" type="number" step="any" value="@Model.CelsiusValue" />
+        </div>
+        
+        <div class="form-group">
+            <button type="submit" class="btn">Convert</button>
+            <a asp-controller="Home" asp-action="Clear" class="btn">Clear</a>
+        </div>
+    </fieldset>
+</form>
